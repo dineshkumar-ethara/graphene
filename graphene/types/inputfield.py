@@ -1,9 +1,7 @@
 from graphql import Undefined
-
 from .mountedtype import MountedType
 from .structures import NonNull
 from .utils import get_type
-
 
 class InputField(MountedType):
     """
@@ -46,23 +44,11 @@ class InputField(MountedType):
         **extra_args (optional, Dict): Not used.
     """
 
-    def __init__(
-        self,
-        type_,
-        name=None,
-        default_value=Undefined,
-        deprecation_reason=None,
-        description=None,
-        required=False,
-        _creation_counter=None,
-        **extra_args,
-    ):
+    def __init__(self, type_, name=None, default_value=Undefined, deprecation_reason=None, description=None, required=False, _creation_counter=None, **extra_args):
         super(InputField, self).__init__(_creation_counter=_creation_counter)
         self.name = name
         if required:
-            assert (
-                deprecation_reason is None
-            ), f"InputField {name} is required, cannot deprecate it."
+            assert deprecation_reason is None, f'InputField {name} is required, cannot deprecate it.'
             type_ = NonNull(type_)
         self._type = type_
         self.deprecation_reason = deprecation_reason
@@ -71,4 +57,4 @@ class InputField(MountedType):
 
     @property
     def type(self):
-        return get_type(self._type)
+        pass
